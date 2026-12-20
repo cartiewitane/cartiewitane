@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cartiewitane</title>
+<meta name="description" content="cartiewitane - unreleased music, noclip homeless, and a small game.">
+<link rel="icon" type="image/png" href="assets/mozes.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="desktop">
+  <!-- Desktop icons -->
+  <div id="icons">
+    <a class="icon" href="https://open.spotify.com/artist/3cixm4XelaPLI9t4UVFjZc" target="_blank" rel="noopener">
+      <img src="assets/spotify.svg" alt=""><span>Spotify</span></a>
+    <button class="icon" data-open="player">
+      <img src="assets/disc.svg" alt=""><span>Unreleased</span></button>
+    <a class="icon" href="https://open.spotify.com/album/3Qoo64hmybt1KI4WPXxID4" target="_blank" rel="noopener">
+      <img class="cover" src="assets/album.jpg" alt=""><span>Noclip Homeless</span></a>
+    <a class="icon" href="https://www.youtube.com/watch?v=A6fJdv67a1s&list=RDA6fJdv67a1s&start_radio=1" target="_blank" rel="noopener">
+      <img src="assets/lain.svg" alt=""><span>Music Video</span></a>
+    <button class="icon" data-open="game">
+      <img class="face" src="assets/mozes.png" alt=""><span>Mozes Needs Music</span></button>
+    <button class="icon" data-open="about">
+      <img src="assets/about.svg" alt=""><span>About</span></button>
+  </div>
+
+  <!-- Unreleased Music player -->
+  <section class="win" id="player" hidden style="left:140px;top:30px;width:430px">
+    <header class="bar"><b>Unreleased Music</b><span><button class="min" aria-label="Minimize">_</button><button class="x" aria-label="Close">x</button></span></header>
+    <div class="body">
+      <p class="h">Listen to some unreleased tracks...</p>
+      <div class="screen">
+        <div class="disc" id="disc"></div>
+        <div class="info"><div id="np">no track loaded</div><div id="time">0:00 / 0:00</div><div id="status">stopped</div></div>
+      </div>
+      <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Track progress">
+      <div class="ctrl">
+        <button id="prev" title="Previous">|&lt;</button>
+        <button id="play" title="Play">&#9654;</button>
+        <button id="pause" title="Pause">||</button>
+        <button id="stop" title="Stop">&#9632;</button>
+        <button id="next" title="Next">&gt;|</button>
+        <label>vol <input type="range" id="vol" min="0" max="1" step="0.01" value="0.8"></label>
+      </div>
+      <ul id="list"></ul>
+      <audio id="au" preload="metadata"></audio>
+    </div>
+  </section>
+
+  <!-- Game -->
+  <section class="win" id="game" hidden style="left:70px;top:16px;width:646px">
+    <header class="bar"><b>Mozes Needs Music</b><span><button class="min" aria-label="Minimize">_</button><button class="x" aria-label="Close">x</button></span></header>
+    <div class="gframe"><iframe id="gf" title="Mozes Needs Music" allow="fullscreen; autoplay" allowfullscreen></iframe></div>
+    <div class="gbar"><span>click the game to give it your keyboard</span><button id="gfs">Fullscreen</button></div>
+  </section>
+
+  <!-- About -->
+  <section class="win" id="about" hidden style="left:90px;top:80px;width:340px">
+    <header class="bar"><b>about.txt - Notepad</b><span><button class="min">_</button><button class="x">x</button></span></header>
+    <div class="menu">File&nbsp; Edit&nbsp; Format&nbsp; View&nbsp; Help</div>
+    <textarea readonly rows="11">cartiewitane
+
+music from somewhere quiet.
+most of it is unfinished.
+
+this computer holds demos,
+half-songs, and things that
+were never released.
+
+press play on the disc.
+nobody else is online.
+
+-- c.</textarea>
+  </section>
+</div>
+
+<!-- Start menu -->
+<nav id="start" hidden>
+  <div class="who">cartiewitane</div>
+  <button data-open="player"><img src="assets/disc.svg" alt="">Unreleased Music</button>
+  <a href="https://open.spotify.com/artist/3cixm4XelaPLI9t4UVFjZc" target="_blank" rel="noopener"><img src="assets/spotify.svg" alt="">Spotify</a>
+  <a href="https://open.spotify.com/album/3Qoo64hmybt1KI4WPXxID4" target="_blank" rel="noopener"><img class="cover" src="assets/album.jpg" alt="">Noclip Homeless</a>
+  <a href="https://www.youtube.com/watch?v=A6fJdv67a1s&list=RDA6fJdv67a1s&start_radio=1" target="_blank" rel="noopener"><img src="assets/lain.svg" alt="">Music Video</a>
+  <button data-open="game"><img class="face" src="assets/mozes.png" alt="">Mozes Needs Music</button>
+  <button data-open="about"><img src="assets/about.svg" alt="">About</button>
+</nav>
+
+<footer id="taskbar">
+  <button id="startbtn"><i></i>start</button>
+  <div id="tasks"></div>
+  <div id="clock">--:--</div>
+</footer>
+<div id="scan"></div>
+<script src="script.js"></script>
+</body>
+</html>
